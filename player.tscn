@@ -4,18 +4,45 @@
 
 [sub_resource type="GDScript" id="GDScript_bwxc0"]
 script/source = "extends CharacterBody2D
-@export var player:Player
+##everything down here must be variables and functions
+
+@export var player: CharacterBody2D
+
+
+
+var run_speed = 400
+
+
+
+func move():
+	var X_input = Input.get_axis(\"Left\",\"Right\")
+
+	var Y_input = Input.get_axis(\"Down\",\"Up\")
+	velocity.x = X_input*run_speed
+			
+func _physics_process(delta: float) -> void:
+	move()
+	move_and_slide()	
+
+			
+##everything beyond this must be logic
+func _ready() -> void:
+	pass
+	
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vv4a6"]
 size = Vector2(139, 139)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("player")]
+motion_mode = 1
 script = SubResource("GDScript_bwxc0")
+player = NodePath(".")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(321, 160)
 texture = ExtResource("1_hfdhy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(2, -4)
+position = Vector2(321, 162)
 shape = SubResource("RectangleShape2D_vv4a6")
