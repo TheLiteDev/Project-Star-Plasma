@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3 uid="uid://c67uogwg2xgev"]
+
+[ext_resource type="Script" path="res://assets/scripts/local/player.gd" id="1_52msv"]
+[ext_resource type="Script" path="res://assets/scripts/components/movement.gd" id="1_375ao"]
+[ext_resource type="Texture2D" uid="uid://c8ed8ehx1xfo8" path="res://icon.svg" id="2_ginyn"]
+[ext_resource type="Script" path="res://assets/scripts/components/hurtbox.gd" id="4_ukei1"]
+[ext_resource type="Script" path="res://assets/scripts/components/player_health.gd" id="5_0tskb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ae0te"]
+size = Vector2(118, 116)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qogop"]
+size = Vector2(155, 143)
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_52msv")
+
+[node name="Icon" type="Sprite2D" parent="."]
+texture = ExtResource("2_ginyn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_ae0te")
+
+[node name="movement" type="Node" parent="."]
+script = ExtResource("1_375ao")
+speed = 600.0
+
+[node name="plr_hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health_system")]
+script = ExtResource("4_ukei1")
+health_system = NodePath("../plr_health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="plr_hurtbox"]
+position = Vector2(0.5, -2.5)
+shape = SubResource("RectangleShape2D_qogop")
+
+[node name="plr_health" type="Node" parent="."]
+script = ExtResource("5_0tskb")

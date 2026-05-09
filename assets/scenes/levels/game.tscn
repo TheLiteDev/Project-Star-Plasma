@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://citmlt8jhekei"]
+
+[ext_resource type="Script" path="res://assets/scripts/local/camera.gd" id="1_8gqnh"]
+[ext_resource type="PackedScene" uid="uid://c67uogwg2xgev" path="res://assets/scenes/assets/player.tscn" id="2_ei8bp"]
+[ext_resource type="PackedScene" uid="uid://j1eh1dhrg1wr" path="res://assets/scenes/assets/star.tscn" id="3_d7ghi"]
+
+[node name="game" type="Node2D"]
+
+[node name="player" parent="." node_paths=PackedStringArray("camera") instance=ExtResource("2_ei8bp")]
+camera = NodePath("Camera2D")
+
+[node name="Camera2D" type="Camera2D" parent="player" node_paths=PackedStringArray("player")]
+position_smoothing_enabled = true
+position_smoothing_speed = 1.0
+script = ExtResource("1_8gqnh")
+player = NodePath("..")
+
+[node name="star" parent="." instance=ExtResource("3_d7ghi")]
+position = Vector2(5, -255)

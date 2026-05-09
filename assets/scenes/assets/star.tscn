@@ -1,0 +1,68 @@
+[gd_scene load_steps=10 format=3 uid="uid://j1eh1dhrg1wr"]
+
+[ext_resource type="Texture2D" uid="uid://c8ed8ehx1xfo8" path="res://icon.svg" id="1_iql10"]
+[ext_resource type="Script" path="res://assets/scripts/components/star_dust.gd" id="2_x4wo4"]
+[ext_resource type="Script" path="res://assets/scripts/components/star_controller.gd" id="2_yca51"]
+[ext_resource type="Script" path="res://assets/scripts/components/hitbox.gd" id="3_htnel"]
+[ext_resource type="Script" path="res://assets/scripts/components/light_beam.gd" id="5_ec5kf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4b8q"]
+size = Vector2(115, 112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_763ji"]
+size = Vector2(253, 222)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_irs1j"]
+size = Vector2(471, 12)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yfisj"]
+radius = 283.778
+
+[node name="star" type="CharacterBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.790273, 0.382672, 0, 1)
+texture = ExtResource("1_iql10")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -1)
+shape = SubResource("RectangleShape2D_g4b8q")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="star_controller" type="Node2D" parent="."]
+script = ExtResource("2_yca51")
+interval_max = 3.0
+interval_min = 1.0
+
+[node name="star_dust" type="Node2D" parent="star_controller"]
+script = ExtResource("2_x4wo4")
+damage = 3
+stun_dur = 3.0
+
+[node name="Hitbox" type="Area2D" parent="star_controller/star_dust"]
+script = ExtResource("3_htnel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="star_controller/star_dust/Hitbox"]
+position = Vector2(-0.5, 2)
+shape = SubResource("RectangleShape2D_763ji")
+disabled = true
+
+[node name="light_beam" type="Node2D" parent="star_controller"]
+script = ExtResource("5_ec5kf")
+damage = 5
+stun_dur = 1.0
+
+[node name="Hitbox" type="Area2D" parent="star_controller/light_beam"]
+script = ExtResource("3_htnel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="star_controller/light_beam/Hitbox"]
+position = Vector2(295.5, -2)
+shape = SubResource("RectangleShape2D_irs1j")
+disabled = true
+
+[node name="close_domain" type="Area2D" parent="."]
+visible = false
+
+[node name="inner" type="CollisionShape2D" parent="close_domain"]
+shape = SubResource("CircleShape2D_yfisj")

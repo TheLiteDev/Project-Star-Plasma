@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3 uid="uid://j1eh1dhrg1wr"]
+
+[ext_resource type="Texture2D" uid="uid://c8ed8ehx1xfo8" path="res://icon.svg" id="1_iql10"]
+[ext_resource type="Script" path="res://assets/scripts/local/star_dust.gd" id="2_x4wo4"]
+[ext_resource type="Script" path="res://assets/scripts/components/star_controller.gd" id="2_yca51"]
+[ext_resource type="Script" path="res://assets/scripts/components/hitbox.gd" id="3_htnel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4b8q"]
+size = Vector2(115, 112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_763ji"]
+size = Vector2(253, 222)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yfisj"]
+radius = 181.893
+
+[node name="star" type="CharacterBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.790273, 0.382672, 0, 1)
+texture = ExtResource("1_iql10")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -1)
+shape = SubResource("RectangleShape2D_g4b8q")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="star_controller" type="Node2D" parent="."]
+script = ExtResource("2_yca51")
+interval_max = 3.0
+interval_min = 1.0
+
+[node name="starDust" type="Node2D" parent="star_controller"]
+visible = false
+script = ExtResource("2_x4wo4")
+damage = 10
+stun_dur = 5.0
+cooldown = null
+interval_max = null
+interval_min = null
+
+[node name="Hitbox" type="Area2D" parent="star_controller/starDust"]
+script = ExtResource("3_htnel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="star_controller/starDust/Hitbox"]
+position = Vector2(-0.5, 2)
+shape = SubResource("RectangleShape2D_763ji")
+disabled = true
+
+[node name="close_domain" type="Area2D" parent="."]
+
+[node name="inner" type="CollisionShape2D" parent="close_domain"]
+shape = SubResource("CircleShape2D_yfisj")
