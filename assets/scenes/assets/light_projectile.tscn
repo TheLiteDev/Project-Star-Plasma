@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://ygi1a1k0xjrq"]
+
+[ext_resource type="Script" path="res://assets/scripts/local/light_projectile.gd" id="1_rv0jr"]
+[ext_resource type="Script" path="res://assets/scripts/components/hitbox.gd" id="2_x5v3p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s56vy"]
+size = Vector2(285, 183)
+
+[node name="light_projectile" type="Node2D"]
+script = ExtResource("1_rv0jr")
+
+[node name="Hitbox" type="Area2D" parent="."]
+script = ExtResource("2_x5v3p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_s56vy")
+
+[node name="life_timer" type="Timer" parent="."]

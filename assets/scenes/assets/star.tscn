@@ -1,10 +1,12 @@
-[gd_scene load_steps=10 format=3 uid="uid://j1eh1dhrg1wr"]
+[gd_scene load_steps=12 format=3 uid="uid://j1eh1dhrg1wr"]
 
 [ext_resource type="Texture2D" uid="uid://c8ed8ehx1xfo8" path="res://icon.svg" id="1_iql10"]
 [ext_resource type="Script" path="res://assets/scripts/components/star_dust.gd" id="2_x4wo4"]
 [ext_resource type="Script" path="res://assets/scripts/components/star_controller.gd" id="2_yca51"]
 [ext_resource type="Script" path="res://assets/scripts/components/hitbox.gd" id="3_htnel"]
 [ext_resource type="Script" path="res://assets/scripts/components/light_beam.gd" id="5_ec5kf"]
+[ext_resource type="Script" path="res://assets/scripts/components/light_bullets.gd" id="6_h4rbw"]
+[ext_resource type="PackedScene" uid="uid://ygi1a1k0xjrq" path="res://assets/scenes/assets/light_projectile.tscn" id="7_k64yt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4b8q"]
 size = Vector2(115, 112)
@@ -60,6 +62,12 @@ script = ExtResource("3_htnel")
 position = Vector2(295.5, -2)
 shape = SubResource("RectangleShape2D_irs1j")
 disabled = true
+
+[node name="light_bullets" type="Node2D" parent="star_controller"]
+script = ExtResource("6_h4rbw")
+projectile_scene = ExtResource("7_k64yt")
+shoot_speed = 2000.0
+shoot_interval = 0.5
 
 [node name="close_domain" type="Area2D" parent="."]
 visible = false

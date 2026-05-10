@@ -12,7 +12,7 @@ size = Vector2(118, 116)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qogop"]
 size = Vector2(155, 143)
 
-[node name="player" type="CharacterBody2D"]
+[node name="player" type="CharacterBody2D" groups=["player"]]
 script = ExtResource("1_52msv")
 
 [node name="Icon" type="Sprite2D" parent="."]
@@ -25,6 +25,7 @@ shape = SubResource("RectangleShape2D_ae0te")
 [node name="movement" type="Node" parent="."]
 script = ExtResource("1_375ao")
 speed = 600.0
+roll_dur = 0.5
 
 [node name="plr_hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health_system")]
 script = ExtResource("4_ukei1")
