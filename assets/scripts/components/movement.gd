@@ -30,12 +30,15 @@ func move():
 		player.camera.change_cam_mode(cam_mode)
 		player.camera.move_to_pos(Vector2(10,11), 1)
 
+
+
 func roll(delta):
 	if is_rolling:
 		roll_timer -= delta
 		if roll_timer <= 0.0:
 			is_rolling = false
 			cooldown_timer = roll_cooldown_dur
+			change_state(states.IDLE)
 		return
 	
 	if not can_roll:
@@ -52,6 +55,7 @@ func roll(delta):
 		is_rolling = true
 		can_roll = false
 		roll_timer = roll_dur
+		change_state(states.ROLLING)
 
 func _process(delta: float) -> void:
 	move()

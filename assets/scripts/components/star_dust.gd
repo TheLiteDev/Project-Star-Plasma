@@ -3,6 +3,7 @@ extends star_controller
 
 @export var damage: int
 @export var stun_dur: float
+@export var effect_delay: float
 
 var type: int = attack_type.CLOSE
 var hitbox: Hitbox

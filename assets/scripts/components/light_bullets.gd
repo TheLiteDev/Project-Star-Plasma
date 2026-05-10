@@ -52,9 +52,11 @@ func _shoot():
 	shots_fired += 1
 	projectile.life_time = projectile_lifetime
 	projectile.life_timer.start()
-
+	
+	controller.camera.screen_shake(20, 0.5)
+	
 
 
 func on_hit_register(hit: plr_hurtbox):
 	hit.on_got_hit(damage)
-	hit.knockback(owner, 0.1, 500)
+	hit.knockback(owner, 0.1, 200)

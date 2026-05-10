@@ -1,0 +1,2 @@
+class_name four_directional_spear
+extends Node

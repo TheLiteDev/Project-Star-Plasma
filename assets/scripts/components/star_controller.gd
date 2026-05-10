@@ -2,6 +2,7 @@ class_name star_controller
 extends Node2D
 
 var close_attack_domain: Area2D
+var camera: cam
 
 @export var interval_max: float
 @export var interval_min: float
@@ -19,6 +20,7 @@ signal attack_finished
 signal attack_started
 
 func _ready() -> void:
+	camera = get_tree().get_first_node_in_group("camera") as cam
 	close_attack_domain = owner.get_node("close_domain") as Area2D
 	attacks = get_children()
 	attack_interval_timer = Timer.new()
@@ -43,7 +45,7 @@ func _ready() -> void:
 
 func random_interval_time():
 	attack_interval_timer.wait_time = \
-	randi_range(interval_min, interval_max)
+	randf_range(interval_min, interval_max)
 	print(attack_interval_timer.wait_time)
 
 

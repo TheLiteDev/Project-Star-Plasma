@@ -26,6 +26,7 @@ shape = SubResource("RectangleShape2D_ae0te")
 script = ExtResource("1_375ao")
 speed = 600.0
 roll_dur = 0.5
+roll_cooldown_dur = 0.2
 
 [node name="plr_hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health_system")]
 script = ExtResource("4_ukei1")

@@ -9,7 +9,7 @@
 [node name="player" parent="." node_paths=PackedStringArray("camera") instance=ExtResource("2_ei8bp")]
 camera = NodePath("Camera2D")
 
-[node name="Camera2D" type="Camera2D" parent="player" node_paths=PackedStringArray("player")]
+[node name="Camera2D" type="Camera2D" parent="player" node_paths=PackedStringArray("player") groups=["camera"]]
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
 script = ExtResource("1_8gqnh")

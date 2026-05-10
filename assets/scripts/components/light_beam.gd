@@ -6,7 +6,7 @@ extends star_controller
 
 var type: int = attack_type.RANGED
 var hitbox: Hitbox
-var controller: Node2D
+var controller: star_controller
 
 
 func _ready() -> void:
@@ -18,9 +18,6 @@ func execute():
 	controller.attack_started.emit()
 	hitbox.enable_hitbox()
 	spin_beam()
-	await get_tree().create_timer(1).timeout
-	hitbox.disable_hitbox()
-	controller.attack_finished.emit()
 
 
 func on_hit_register(hit: plr_hurtbox):
@@ -30,4 +27,9 @@ func on_hit_register(hit: plr_hurtbox):
 
 func spin_beam():
 	var tween = create_tween()
-	tween.tween_property(self, "rotation", rotation + TAU, 1.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	var tween_dur: float = 1.0
+	controller.camera.screen_shake(10, tween_dur)
+	tween.tween_property(self, "rotation", rotation + TAU, tween_dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	await tween.finished
+	hitbox.disable_hitbox()
+	controller.attack_finished.emit()

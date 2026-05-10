@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://27s2fcu5qo1w"]
+
+[ext_resource type="Script" path="res://assets/scripts/local/spear.gd" id="1_dbecy"]
+
+[node name="spear" type="Node2D"]
+script = ExtResource("1_dbecy")
