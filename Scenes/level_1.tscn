@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://mlqgy26h244g"]
-
-[node name="Level 1" type="Node2D"]
-
-[node name="Camera2D" type="Camera2D" parent="."]
